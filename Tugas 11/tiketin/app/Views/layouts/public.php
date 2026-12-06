@@ -174,7 +174,7 @@
             <span class="small ms-2 text-secondary">Online Ticket Booking & Management System — CodeIgniter 4</span>
         </div>
         <div class="small text-secondary">
-            Tugas 11 PBKK &bull; Maleka Ghaniya (5025241189)
+            Tugas 12 PBKK &bull; Maleka Ghaniya (5025241189)
         </div>
     </div>
 </footer>

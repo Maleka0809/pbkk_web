@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Penjelasan Tugas 12 - Latihan Framework Laravel 12 (SIAKAD Data Mahasiswa)</title>
+    <title>Penjelasan Tugas 11 - Latihan Framework Laravel 12 (SIAKAD Data Mahasiswa)</title>
     <link rel="stylesheet" href="../style.css">
     <style>
         .isi {
@@ -188,7 +188,7 @@
     </div>
 
     <div class="judul">
-        <h1>Penjelasan Tugas 12</h1>
+        <h1>Penjelasan Tugas 11</h1>
     </div>
 
     <div class="isi">
@@ -197,11 +197,11 @@
 
         <h2>Jawaban :</h2>
         <div>
-            <a class="github-btn" href="https://github.com/Maleka0809/pbkk_web/tree/main/Tugas%2012/siakad-laravel" target="_blank">&#128196; Lihat Kode Sumber di GitHub (Laravel 12 SIAKAD - Tugas 12)</a>
-            <a class="github-btn" href="https://github.com/Maleka0809/pbkk_web/tree/main/Tugas%2012" target="_blank">&#128193; Buka Folder Tugas 12 di GitHub</a>
+            <a class="github-btn" href="https://github.com/Maleka0809/pbkk_web/tree/main/Tugas%2012/siakad-laravel" target="_blank">&#128196; Lihat Kode Sumber di GitHub (Laravel 12 SIAKAD - Tugas 11)</a>
+            <a class="github-btn" href="https://github.com/Maleka0809/pbkk_web/tree/main/Tugas%2012" target="_blank">&#128193; Buka Folder Proyek Laravel di GitHub</a>
         </div>
 
-        <p>Pada Tugas / Latihan 12 ini, telah dibangun aplikasi <strong>SIAKAD Akademik Mahasiswa</strong> menggunakan <strong>Laravel Framework v12.75.0</strong>, PHP 8.2, dan basis data MySQL/MariaDB (<code>db_siakad_laravel</code>). Seluruh fitur CRUD Mahasiswa, pengambilan Kartu Rencana Studi (KRS), pengelolaan Program Studi, serta Mata Kuliah telah diverifikasi berjalan 100% optimal:</p>
+        <p>Pada Tugas / Latihan 11 ini, telah dibangun aplikasi <strong>SIAKAD Akademik Mahasiswa</strong> menggunakan <strong>Laravel Framework v12.75.0</strong>, PHP 8.2, dan basis data MySQL/MariaDB (<code>db_siakad_laravel</code>). Seluruh fitur CRUD Mahasiswa, pengambilan Kartu Rencana Studi (KRS), pengelolaan Program Studi, serta Mata Kuliah telah diverifikasi berjalan 100% optimal:</p>
 
         <div>
             <span class="badge-tech">Laravel 12.75.0</span>
@@ -216,7 +216,7 @@
         </div>
 
         <div class="compare-box">
-            <strong>Perbandingan Arsitektur CodeIgniter 4 (Tugas 8–11) vs Laravel 12 (Tugas 12):</strong><br>
+            <strong>Perbandingan Arsitektur CodeIgniter 4 (Tugas 8–10) vs Laravel 12 (Tugas 11):</strong><br>
             Jika pada CodeIgniter 4 akses basis data umumnya menggunakan <em>Query Builder / BaseModel</em> dan template PHP murni (<code>&lt;?= esc(...) ?&gt;</code>), maka pada <strong>Laravel 12</strong> interaksi basis data ditransformasikan menjadi objek penuh melalui <strong>Eloquent ORM</strong> (seperti <code>$mahasiswa-&gt;programStudi-&gt;nama_prodi</code> dan <code>ProgramStudi::withCount('mahasiswas')</code>), definisi versi skema dikendalikan penuh oleh <code>php artisan migrate:fresh --seed</code>, rute CRUD diringkas dengan satu baris <code>Route::resource()</code>, serta tampilan dirender aman dari XSS menggunakan sintaks ekspresif <strong>Blade</strong> (<code>{{ ... }}</code>, <code>@forelse</code>, <code>@csrf</code>).
         </div>
 

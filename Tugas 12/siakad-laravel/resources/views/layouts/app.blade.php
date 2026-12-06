@@ -125,7 +125,7 @@
         </nav>
 
         <div class="mt-auto pt-3 border-top border-secondary border-opacity-25 px-2 small text-white-50">
-            <div class="fw-semibold text-white">Latihan 12 PBKK</div>
+            <div class="fw-semibold text-white">Tugas 11 PBKK</div>
             <div>Maleka Ghaniya &bull; 5025241189</div>
             <div class="mt-1"><span class="badge bg-danger">Laravel v{{ Illuminate\Foundation\Application::VERSION }}</span></div>
         </div>
