@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Penjelasan Tugas 11 - TIKETIN Online Ticket Booking & Management System (CodeIgniter 4)</title>
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        .isi {
+            max-width: 1080px;
+            margin: 20px auto;
+            background-color: #ffffff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            border-radius: 8px;
+            padding: 32px 40px;
+            line-height: 1.68;
+            color: #2d3748;
+        }
+
+        .isi h2 {
+            color: #1a202c;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 32px;
+        }
+
+        .isi h3 {
+            color: #0284c7;
+            margin-top: 28px;
+        }
+
+        .isi h4 {
+            color: #2d3748;
+            margin-top: 22px;
+            margin-bottom: 8px;
+        }
+
+        .badge-tech {
+            display: inline-block;
+            background-color: #e0f2fe;
+            color: #0369a1;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 12px;
+            margin-right: 6px;
+            margin-bottom: 8px;
+            border: 1px solid #bae6fd;
+        }
+
+        .github-btn {
+            display: inline-block;
+            background-color: #24292e;
+            color: #ffffff !important;
+            padding: 10px 18px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            margin: 8px 10px 8px 0;
+            transition: background-color 0.2s, transform 0.15s;
+        }
+
+        .github-btn:hover {
+            background-color: #0284c7;
+            transform: translateY(-1px);
+        }
+
+        .img-card {
+            margin: 20px 0 28px 0;
+            text-align: center;
+            background-color: #f8fafc;
+            padding: 14px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .img-card img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 6px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+            border: 1px solid #cbd5e1;
+        }
+
+        .img-caption {
+            font-size: 13.5px;
+            color: #4a5568;
+            margin-top: 10px;
+            font-weight: 500;
+        }
+
+        pre {
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+            padding: 16px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Consolas', 'Courier New', Courier, monospace;
+            font-size: 13.5px;
+            line-height: 1.48;
+        }
+
+        code {
+            font-family: 'Consolas', 'Courier New', Courier, monospace;
+        }
+
+        p code, li code {
+            background-color: #edf2f7;
+            color: #c53030;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 13px;
+        }
+
+        .feature-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #16a34a;
+            padding: 14px 18px;
+            margin: 16px 0;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .compare-box {
+            background-color: #eff6ff;
+            border-left: 4px solid #3b82f6;
+            padding: 16px 20px;
+            margin: 18px 0;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .security-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #dc2626;
+            padding: 14px 18px;
+            margin: 16px 0;
+            border-radius: 0 6px 6px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 18px 0;
+        }
+
+        table, th, td {
+            border: 1px solid #e2e8f0;
+        }
+
+        th {
+            background-color: #edf2f7;
+            padding: 10px 12px;
+            text-align: left;
+            font-size: 14px;
+            color: #2d3748;
+        }
+
+        td {
+            padding: 10px 12px;
+            font-size: 13.5px;
+        }
+
+        .flow-step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 14px;
+        }
+
+        .step-number {
+            background-color: #0284c7;
+            color: #fff;
+            font-weight: bold;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            flex-shrink: 0;
+            font-size: 14px;
+        }
+
+        .step-content {
+            flex-grow: 1;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link" href="../Tugas.html">Tugas</a>
+        <a class="nav-link" href="../contact.html">Contact</a>
+    </div>
+
+    <div class="judul">
+        <h1>Penjelasan Tugas 11</h1>
+    </div>
+
+    <div class="isi">
+        <h2>Soal :</h2>
+        <p>Merancang dan mengimplementasikan aplikasi web <strong>TIKETIN — Online Ticket Booking &amp; Management System</strong> berbasis <strong>CodeIgniter 4, PHP 8.2+, dan MySQL/MariaDB</strong> mengacu penuh pada dokumen spesifikasi resmi <strong>Product Requirements Document (PRD) Aplikasi TIKETIN Versi 1.0</strong>. Sistem mencakup 8 modul terintegrasi: <em>Authentication &amp; RBAC 4 Role</em> (Super Admin, Event Organizer, Ticket Officer, Customer), <em>Event Management</em>, <em>Ticket Category &amp; Atomic Quota Management</em>, <em>Booking &amp; 15-Minute Stock Reservation</em>, <em>Payment &amp; HMAC-SHA256 Webhook Callback Idempotency</em>, <em>Digital E-Ticket &amp; PDF Generation</em>, <em>QR Code Security Validation &amp; Atomic Check-In</em>, serta <em>Executive Reporting (Chart.js, Export PDF &amp; Excel)</em> di atas basis data 13 tabel relasional (<code>db_tiketin</code>).</p>
+
+        <h2>Jawaban :</h2>
+        <div>
+            <a class="github-btn" href="https://github.com/Maleka0809/pbkk_web/tree/main/Tugas%2011/tiketin" target="_blank">&#128196; Lihat Kode Sumber di GitHub (CodeIgniter-4 TIKETIN - Tugas 11)</a>
+            <a class="github-btn" href="https://github.com/Maleka0809/pbkk_web/tree/main/Tugas%2011" target="_blank">&#128193; Buka Folder Tugas 11 di GitHub</a>
+            <a class="github-btn" href="../PRD_Aplikasi_TIKETIN_CodeIgniter4.pdf" target="_blank">&#128214; Buka Dokumen PRD Resmi TIKETIN (PDF)</a>
+        </div>
+
+        <p>Pada Tugas 11 ini, telah dibangun platform pemesanan dan pengelolaan tiket digital <strong>TIKETIN</strong> dari hulu ke hilir (<em>end-to-end</em>) sesuai arsitektur <strong>MVC + Service Layer</strong> yang diamanatkan pada PRD TIKETIN. Seluruh kebutuhan fungsional (FR-001 s.d. FR-068), kebutuhan non-fungsional keamanan (NFR-001 s.d. NFR-015), Design System resmi (<code>#123B72</code>, <code>#2563EB</code>, <code>#F59E0B</code>, <code>#F1F5F9</code>), serta 10 skenario User Acceptance Testing (UAT) telah terverifikasi berjalan 100% lulus:</p>
+
+        <div>
+            <span class="badge-tech">PHP 8.2 Strict Typing</span>
+            <span class="badge-tech">CodeIgniter 4.7.6</span>
+            <span class="badge-tech">MySQL / MariaDB (13 Tabel Relasional)</span>
+            <span class="badge-tech">MVC + Service Layer Architecture</span>
+            <span class="badge-tech">4-Role RBAC (Admin, Organizer, Officer, Customer)</span>
+            <span class="badge-tech">Atomic Row Locking (FOR UPDATE)</span>
+            <span class="badge-tech">HMAC-SHA256 Webhook &amp; Idempotency</span>
+            <span class="badge-tech">SVG QR Code &amp; Native PDF Generator</span>
+            <span class="badge-tech">Bootstrap 5.3 + Inter + Chart.js</span>
+        </div>
+
+        <div class="compare-box">
+            <strong>Keunggulan Arsitektur TIKETIN (Sesuai Rekomendasi Teknis PRD Bagian 7 &amp; 18):</strong><br>
+            Berbeda dari aplikasi CRUD sederhana yang menumpuk logika di Controller, <strong>TIKETIN</strong> memisahkan seluruh logika transaksi kritis ke dalam <strong>Service Layer</strong> (<code>BookingService</code>, <code>PaymentService</code>, <code>TicketService</code>, <code>QRCodeService</code>, dan <code>ReportService</code>). Perubahan kuota tiket (<code>Available = Quota &minus; Reserved Qty &minus; Sold Qty</code>) dan pemindaian QR Check-In dieksekusi di dalam transaksi database dengan penguncian baris atomik (<code>SELECT ... FOR UPDATE</code>) sehingga bebas dari risiko <em>overselling</em> maupun penggunaan tiket ganda (<em>double check-in</em>).
+        </div>
+
+        <!-- 1. HAK AKSES 4 ROLE & ROADMAP -->
+        <h3>1. Matriks Hak Akses 4 Role (RBAC) &amp; Roadmap 8 Sprint Implementasi</h3>
+        <p>Mengacu pada PRD Bagian 3 (<em>User Roles &amp; Permissions</em>), sistem memisahkan wewenang secara ketat untuk empat aktor pengguna:</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 190px;">Role Pengguna</th>
+                    <th style="width: 230px;">Portal &amp; Endpoint Utama</th>
+                    <th>Tanggung Jawab dan Hak Akses</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Super Admin</strong></td>
+                    <td><code>/admin/dashboard</code></td>
+                    <td>Akses penuh terhadap manajemen pengguna &amp; aktivasi akun, master kategori acara, seluruh acara, kuota tiket, verifikasi pembayaran, monitoring e-ticket, validasi QR, audit log, dan ekspor laporan PDF/Excel.</td>
+                </tr>
+                <tr>
+                    <td><strong>Event Organizer</strong></td>
+                    <td><code>/organizer/dashboard</code></td>
+                    <td>Mengelola acara miliknya sendiri (<em>ownership-based authorization</em>), mengatur kategori tiket (Early Bird, Regular, VIP), memantau kuota &amp; pendapatan acara yang dikelola, serta memverifikasi peserta.</td>
+                </tr>
+                <tr>
+                    <td><strong>Ticket Officer</strong></td>
+                    <td><code>/officer/scanner</code></td>
+                    <td>Memindai QR Code atau kode e-ticket pada pintu masuk acara yang ditugaskan, memvalidasi keaslian token &amp; status lunas, mengubah status tiket menjadi <code>Used</code> secara atomik, serta memantau riwayat kehadiran.</td>
+                </tr>
+                <tr>
+                    <td><strong>Customer (Pelanggan)</strong></td>
+                    <td><code>/customer/dashboard</code></td>
+                    <td>Menelusuri &amp; memfilter acara, memilih kategori tiket, membuat booking dengan reservasi kuota 15 menit, membayar tagihan, mengakses QR Code pada halaman <em>My Tickets</em>, dan mengunduh E-Ticket format PDF.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p>Pengembangan diselesaikan mengikuti <strong>8 Sprint Development Roadmap</strong> pada PRD Bagian 13:</p>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 85px;">Sprint</th>
+                    <th style="width: 32%;">Fokus Pengembangan</th>
+                    <th>Komponen &amp; Artefak yang Dihasilkan</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><strong>Sprint 1</strong></td><td>Setup CI4 &amp; Database</td><td>Fondasi proyek CI4, migrasi, dan database 13 tabel <code>db_tiketin</code>.</td></tr>
+                <tr><td><strong>Sprint 2</strong></td><td>Authentication &amp; Role</td><td>Login, registrasi, reset password, Bcrypt hash, <code>AuthFilter</code> &amp; <code>RoleFilter</code>.</td></tr>
+                <tr><td><strong>Sprint 3</strong></td><td>Event Management</td><td>CRUD acara, unggah poster nama acak + validasi MIME, kategori, soft delete.</td></tr>
+                <tr><td><strong>Sprint 4</strong></td><td>Ticket Management</td><td>Manajemen harga, kuota, batas maksimal per order, dan periode penjualan.</td></tr>
+                <tr><td><strong>Sprint 5</strong></td><td>Booking &amp; Payment</td><td><code>BookingService</code>, auto-expire 15 menit, <code>PaymentService</code>, &amp; Webhook HMAC.</td></tr>
+                <tr><td><strong>Sprint 6</strong></td><td>E-Ticket &amp; QR Code</td><td>Penerbitan kode tiket unik, token kriptografis QR SVG, &amp; unduh PDF (<code>%PDF-1.4</code>).</td></tr>
+                <tr><td><strong>Sprint 7</strong></td><td>QR Validation &amp; Reporting</td><td>Portal scanner <code>ValidationController</code>, pencegahan duplikasi, &amp; ekspor PDF/Excel.</td></tr>
+                <tr><td><strong>Sprint 8</strong></td><td>Testing &amp; Documentation</td><td>Pengujian otomatis 10 skenario UAT PRD, security testing, &amp; dokumentasi lengkap.</td></tr>
+            </tbody>
+        </table>
+
+        <!-- 2. ARSITEKTUR MVC + SERVICE LAYER -->
+        <h3>2. Arsitektur Aplikasi (MVC + Service Layer) &amp; Struktur Folder CI4</h3>
+        <p>Sesuai PRD Bagian 7.1 dan 7.3, proyek <code>Tugas 11/tiketin/</code> disusun dengan arsitektur berlapis yang bersih dan modular:</p>
+
+        <pre><code>Tugas 11/tiketin/
+├── app/
+│   ├── Config/
+│   │   ├── Routes.php                  # Routing Public, Customer, Admin, Organizer, Officer, &amp; Webhook
+│   │   ├── Filters.php                 # CSRF Global (kecuali stateless webhook), AuthFilter, RoleFilter
+│   │   └── App.php                     # Konfigurasi BaseURL &amp; Timezone Asia/Jakarta
+│   ├── Controllers/
+│   │   ├── HomeController.php          # Landing page, pencarian cepat, kategori, event populer
+│   │   ├── AuthController.php          # Login, Register, Forgot Password, Session Regeneration
+│   │   ├── DashboardController.php     # Dashboard Admin &amp; Organizer, CRUD Users, Audit Settings
+│   │   ├── EventController.php         # Katalog publik, detail acara, CRUD Event &amp; upload poster
+│   │   ├── TicketController.php        # CRUD kategori tiket (Early Bird/Regular/VIP) &amp; kuota
+│   │   ├── BookingController.php       # Pemesanan tiket, riwayat, detail tagihan, pembatalan
+│   │   ├── PaymentController.php       # Pembayaran pelanggan, verifikasi admin, &amp; Webhook HMAC
+│   │   ├── ETicketController.php       # My Tickets, Boarding Pass QR SVG, &amp; Download E-Ticket PDF
+│   │   ├── ValidationController.php    # Gate QR Scanner &amp; pencatatan check-in atomik
+│   │   └── ReportController.php        # Laporan FR-061..068 beserta Export PDF &amp; Excel (CSV)
+│   ├── Services/
+│   │   ├── BookingService.php          # Transaksi booking, row lock FOR UPDATE, auto-expire 15 mnt
+│   │   ├── PaymentService.php          # Mutasi reserved -> sold, verifikasi HMAC, idempotency log
+│   │   ├── TicketService.php           # Penerbitan otomatis e-ticket unik pasca pelunasan
+│   │   ├── QRCodeService.php           # Token acak 256-bit, generator QR SVG, &amp; validasi check-in
+│   │   └── ReportService.php           # Agregasi KPI dashboard, grafik Chart.js, &amp; dataset laporan
+│   ├── Models/                         # 13 Kelas Model CI4 untuk masing-masing tabel relasional
+│   ├── Libraries/
+│   │   └── SimplePdfGenerator.php      # Generator dokumen biner %PDF-1.4 murni PHP
+│   ├── Filters/
+│   │   ├── AuthFilter.php              # Proteksi autentikasi sesi login
+│   │   └── RoleFilter.php              # Otorisasi ketat berbasis role pengguna
+│   ├── Database/ (Migrations/ &amp; Seeds/)
+│   └── Views/
+│       ├── layouts/ (public.php, panel.php)
+│       ├── frontend/, auth/, customer/, admin/, officer/
+├── public/
+│   ├── uploads/posters/                # Penyimpanan poster acara tervalidasi MIME
+│   └── index.php
+├── db_tiketin.sql                      # DDL 13 tabel relasional, Foreign Keys, Indexes, &amp; Seed Data
+└── .env                                # Konfigurasi koneksi MariaDB 3307 &amp; parameter bisnis</code></pre>
+
+        <!-- 3. DESAIN DATABASE 13 TABEL -->
+        <h3>3. Desain Database Relasional (13 Tabel Utama &amp; ERD)</h3>
+        <p>Mengacu tepat pada PRD Bagian 8.1 dan 8.2, basis data <code>db_tiketin</code> mengimplementasikan seluruh <strong>13 tabel relasional</strong> lengkap dengan Foreign Key constraints, Unique Index pada <code>email</code>, <code>booking_code</code>, <code>ticket_code</code>, <code>qr_token</code>, <code>payment_reference</code>, serta <code>gateway_event_id</code>:</p>
+
+        <div class="feature-box">
+            <strong>Skema Relasi ERD (PRD 8.2):</strong><br>
+            <code>roles (1)&mdash;(N) users (1)&mdash;(N) events (1)&mdash;(N) ticket_categories (1)&mdash;(N) booking_items (1)&mdash;(N) e_tickets (1)&mdash;(N) check_ins</code><br>
+            <code>users (1)&mdash;(N) bookings (1)&mdash;(N) booking_items</code> &bull; <code>bookings (1)&mdash;(N) payments (1)&mdash;(N) payment_logs</code> &bull; <code>events (1)&mdash;(N) event_officers</code> &bull; <code>users (1)&mdash;(N) activity_logs</code>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 45px;">No</th>
+                    <th style="width: 22%;">Nama Tabel</th>
+                    <th style="width: 43%;">Field Kunci &amp; Indeks</th>
+                    <th>Fungsi dalam Sistem</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>1</td><td><code>roles</code></td><td><code>id</code> (PK), <code>role_name</code> (UQ), <code>display_name</code></td><td>Definisi 4 role hak akses RBAC.</td></tr>
+                <tr><td>2</td><td><code>users</code></td><td><code>id</code> (PK), <code>role_id</code> (FK), <code>email</code> (UQ), <code>password</code>, <code>status</code>, <code>deleted_at</code></td><td>Data akun Admin, Organizer, Officer, &amp; Customer.</td></tr>
+                <tr><td>3</td><td><code>event_categories</code></td><td><code>id</code> (PK), <code>category_name</code>, <code>slug</code> (UQ), <code>icon</code></td><td>Master kategori acara (Seminar, Konser, Pendidikan, Festival, Komunitas).</td></tr>
+                <tr><td>4</td><td><code>events</code></td><td><code>id</code> (PK), <code>organizer_id</code> (FK), <code>category_id</code> (FK), <code>slug</code> (UQ), <code>event_date</code>, <code>venue</code>, <code>status</code></td><td>Informasi utama acara, jadwal, lokasi, poster, &amp; soft delete.</td></tr>
+                <tr><td>5</td><td><code>ticket_categories</code></td><td><code>id</code> (PK), <code>event_id</code> (FK), <code>price</code>, <code>quota</code>, <code>reserved_qty</code>, <code>sold_qty</code>, <code>max_per_order</code></td><td>Kategori tiket (Early Bird, Regular, VIP) &amp; kuota atomik.</td></tr>
+                <tr><td>6</td><td><code>bookings</code></td><td><code>id</code> (PK), <code>booking_code</code> (UQ), <code>user_id</code> (FK), <code>event_id</code> (FK), <code>subtotal</code>, <code>admin_fee</code>, <code>total_amount</code>, <code>status</code>, <code>expired_at</code></td><td>Header transaksi pemesanan &amp; batas waktu bayar 15 menit.</td></tr>
+                <tr><td>7</td><td><code>booking_items</code></td><td><code>id</code> (PK), <code>booking_id</code> (FK), <code>ticket_category_id</code> (FK), <code>quantity</code>, <code>unit_price</code></td><td>Rincian tiket yang dipesan beserta snapshot harga saat transaksi.</td></tr>
+                <tr><td>8</td><td><code>payments</code></td><td><code>id</code> (PK), <code>booking_id</code> (FK), <code>payment_reference</code> (UQ), <code>payment_method</code>, <code>payment_status</code>, <code>paid_at</code></td><td>Rekaman pembayaran QRIS, VA, E-Wallet, Transfer, atau Manual.</td></tr>
+                <tr><td>9</td><td><code>e_tickets</code></td><td><code>id</code> (PK), <code>booking_item_id</code> (FK), <code>ticket_code</code> (UQ), <code>qr_token</code> (UQ), <code>status</code>, <code>issued_at</code></td><td>Tiket elektronik individual dengan token QR kriptografis.</td></tr>
+                <tr><td>10</td><td><code>check_ins</code></td><td><code>id</code> (PK), <code>e_ticket_id</code> (FK), <code>officer_id</code> (FK), <code>checkin_time</code>, <code>status</code></td><td>Log validasi pemindaian QR dan pencegahan tiket ganda.</td></tr>
+                <tr><td>11</td><td><code>payment_logs</code></td><td><code>id</code> (PK), <code>payment_id</code> (FK), <code>gateway_event_id</code> (UQ), <code>payload</code>, <code>signature_valid</code></td><td>Audit notifikasi webhook payment gateway &amp; kunci idempotensi.</td></tr>
+                <tr><td>12</td><td><code>activity_logs</code></td><td><code>id</code> (PK), <code>user_id</code> (FK), <code>activity</code>, <code>description</code>, <code>ip_address</code></td><td>Audit trail keamanan aktivitas admin, petugas, dan pelanggan.</td></tr>
+                <tr><td>13</td><td><code>event_officers</code></td><td><code>id</code> (PK), <code>event_id</code> (FK), <code>officer_id</code> (FK), <code>assigned_at</code></td><td>Penugasan spesifik petugas Ticket Officer pada suatu acara.</td></tr>
+            </tbody>
+        </table>
+
+        <!-- 4. LOGIKA KODE KUNCI -->
+        <h3>4. Implementasi Logika Bisnis Kunci pada Service Layer</h3>
+
+        <h4>A. Reservasi Stok Atomik &amp; Perhitungan Harga (<code>BookingService.php</code>)</h4>
+        <p>Mengimplementasikan rumus stok PRD 8.4 (<code>Available = Quota &minus; Reserved Qty &minus; Sold Qty</code>) dan rumus harga PRD 11.1 (<code>Total = (Harga &times; Quantity) + Admin Fee &minus; Discount</code>) dengan penguncian baris transaksi database:</p>
+        <pre><code>// Penguncian baris FOR UPDATE mencegah race-condition / overselling saat trafik tinggi
+$ticketCat = $db->query(
+    'SELECT * FROM ticket_categories WHERE id = ? AND event_id = ? AND deleted_at IS NULL FOR UPDATE',
+    [$catId, $eventId]
+)->getRowArray();
+
+$available = (int) $ticketCat['quota'] - (int) $ticketCat['reserved_qty'] - (int) $ticketCat['sold_qty'];
+if ($qty > $available) {
+    $db->transRollback();
+    return ['success' => false, 'message' => "Stok tiket {$ticketCat['ticket_name']} tidak mencukupi."];
+}
+
+// Reservasi stok selama 15 menit (PRD Bagian 17)
+$db->query('UPDATE ticket_categories SET reserved_qty = reserved_qty + ? WHERE id = ?', [$qty, $catId]);
+
+$adminFee    = (float) env('tiketin.adminFee', 5000);
+$totalAmount = $subtotal + $adminFee - $discount;
+$expiredAt   = date('Y-m-d H:i:s', strtotime('+15 minutes'));</code></pre>
+
+        <h4>B. Verifikasi Webhook HMAC-SHA256, Idempotency, &amp; Mutasi Stok (<code>PaymentService.php</code>)</h4>
+        <p>Memastikan callback berulang dari payment gateway tidak pernah menerbitkan tiket ganda (PRD 11.5) dan memindahkan kuota dari <code>reserved_qty</code> ke <code>sold_qty</code> secara atomik:</p>
+        <pre><code>// 1. Verifikasi HMAC-SHA256 Signature pada header X-Tiketin-Signature
+public function verifyWebhookSignature(string $payloadJson, string $providedSignature): bool
+{
+    $secret   = (string) env('tiketin.webhookSecret', 'tiketin_webhook_secret_2026');
+    $expected = hash_hmac('sha256', $payloadJson, $secret);
+    return hash_equals($expected, $providedSignature);
+}
+
+// 2. Cek Idempotency Key pada payment_logs agar replay callback tidak menduplikasi tiket
+if ($gatewayEventId !== null && $db->table('payment_logs')->where('gateway_event_id', $gatewayEventId)->countAllResults() > 0) {
+    return ['success' => true, 'idempotent' => true, 'message' => 'Event sudah diproses sebelumnya.'];
+}
+
+// 3. Mutasi atomik reserved_qty -> sold_qty dan penerbitan E-Ticket otomatis
+$db->query(
+    'UPDATE ticket_categories SET reserved_qty = GREATEST(0, reserved_qty - ?), sold_qty = sold_qty + ? WHERE id = ?',
+    [$qty, $qty, (int) $item['ticket_category_id']]
+);
+$ticketsIssued = $this->ticketService->issueTicketsForBooking((int) $booking['id']);</code></pre>
+
+        <h4>C. Keamanan Token QR 256-Bit &amp; Pencegahan Tiket Ganda (<code>QRCodeService.php</code>)</h4>
+        <p>QR Code menyimpan token acak kriptografis 64 karakter hex (bukan sekadar nomor urut) dan divalidasi secara atomik saat check-in (PRD 11.4):</p>
+        <pre><code>public function generateSecureToken(): string
+{
+    return 'tkt_qr_' . bin2hex(random_bytes(32));
+}
+
+// Di dalam validateAndCheckIn(): tolak tegas apabila tiket berstatus Used (FR-058)
+if ($ticket['status'] === 'Used') {
+    $checkInModel->insert([
+        'e_ticket_id'  => $ticket['id'],
+        'officer_id'   => $officerId,
+        'checkin_time' => date('Y-m-d H:i:s'),
+        'status'       => 'rejected',
+        'notes'        => 'Percobaan penggunaan ulang tiket (Duplicate Scan Rejected)',
+    ]);
+    $db->transCommit();
+    return ['valid' => false, 'code' => 'ALREADY_USED', 'message' => "DITOLAK! Tiket sudah pernah digunakan."];
+}</code></pre>
+
+        <!-- 5. ALUR BISNIS END-TO-END -->
+        <h3>5. Alur Proses Bisnis End-to-End (Booking, Payment, &amp; Check-In Flow)</h3>
+        <div class="flow-step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+                <strong>Publikasi Acara &amp; Konfigurasi Kuota:</strong><br>
+                Event Organizer atau Super Admin membuat acara lengkap dengan poster, lokasi, jadwal, dan beberapa kategori tiket (Early Bird, Regular, VIP) beserta kuota masing-masing.
+            </div>
+        </div>
+        <div class="flow-step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+                <strong>Pemilihan Tiket &amp; Reservasi Kuota 15 Menit:</strong><br>
+                Customer memilih acara dan jumlah tiket. Sistem memeriksa sisa stok, mengunci kuota ke kolom <code>reserved_qty</code>, membentuk kode booking unik (<code>TKT-YYYYMMDD-XXXXXX</code>), dan menetapkan waktu kedaluwarsa 15 menit.
+            </div>
+        </div>
+        <div class="flow-step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+                <strong>Pembayaran &amp; Penanganan Kedaluwarsa Otomatis:</strong><br>
+                Jika batas waktu terlewati sebelum dibayar, <code>BookingService::expireOverdueBookings()</code> mengubah status menjadi <code>Expired</code> dan melepas <code>reserved_qty</code> kembali ke stok publik. Jika pembayaran terverifikasi (via Gateway/Webhook atau Admin), status berubah menjadi <code>Paid</code> dan stok berpindah ke <code>sold_qty</code>.
+            </div>
+        </div>
+        <div class="flow-step">
+            <div class="step-number">4</div>
+            <div class="step-content">
+                <strong>Penerbitan E-Ticket Digital, QR Code, &amp; Unduh PDF:</strong><br>
+                Sistem langsung menerbitkan <code>e_tickets</code> individual dengan <code>qr_token</code> unik yang dapat dilihat di menu <em>E-Ticket Saya</em> maupun diunduh dalam format dokumen PDF resmi.
+            </div>
+        </div>
+        <div class="flow-step">
+            <div class="step-number">5</div>
+            <div class="step-content">
+                <strong>Pemindaian QR Check-In &amp; Pelaporan Terintegrasi:</strong><br>
+                Pada hari pelaksanaan, Ticket Officer memindai QR Code peserta. Tiket valid langsung berubah menjadi <code>Used</code> dan tercatat di rekapitulasi kehadiran Dashboard serta laporan PDF/Excel.
+            </div>
+        </div>
+
+        <!-- 6. MATRIKS UAT -->
+        <h3>6. Matriks Hasil Pengujian User Acceptance Testing (10 Skenario PRD 12.3)</h3>
+        <p>Seluruh 10 skenario UAT resmi pada PRD Bagian 12.3 telah diuji secara otomatis dan fungsional dengan hasil 100% lulus:</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 45px;">No</th>
+                    <th style="width: 26%;">Skenario UAT (PRD 12.3)</th>
+                    <th style="width: 40%;">Prosedur &amp; Data Uji</th>
+                    <th style="width: 17%;">Hasil Aktual</th>
+                    <th style="width: 12%;">Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>1</td><td>Customer Registrasi</td><td>Submit form <code>/auth/register</code> dengan data pelanggan baru &amp; validasi CSRF.</td><td>Akun tersimpan terenkripsi Bcrypt.</td><td><strong style="color: #16a34a;">&#10004; Lulus</strong></td></tr>
+                <tr><td>2</td><td>Customer Login</td><td>Login menggunakan kredensial pelanggan pada <code>/login</code>.</td><td>Session dibuat &amp; masuk <code>/customer/dashboard</code>.</td><td><strong style="color: #16a34a;">&#10004; Lulus</strong></td></tr>
+                <tr><td>3</td><td>Admin Menambah Acara</td><td>Input acara baru, poster, jadwal, lokasi, dan kategori tiket pada <code>/admin/events</code>.</td><td>Acara tersimpan &amp; tampil di katalog.</td><td><strong style="color: #16a34a;">&#10004; Lulus</strong></td></tr>
+                <tr><td>4</td><td>Customer Memesan Tiket</td><td>Pilih kategori tiket acara &amp; submit booking pada <code>/customer/bookings</code>.</td><td>Kode booking terbentuk &amp; stok direservasi.</td><td><strong style="color: #16a34a;">&#10004; Lulus</strong></td></tr>
+                <tr><td>5</td><td>Customer Membayar &amp; Webhook</td><td>Proses pembayaran QRIS / callback <code>POST /webhooks/payment</code> ber-signature HMAC.</td><td>Status menjadi <code>Paid</code> &amp; idempoten.</td><td><strong style="color: #16a34a;">&#10004; Lulus</strong></td></tr>
+                <tr><td>6</td><td>Pembayaran Kedaluwarsa</td><td>Simulasi booking melewati <code>expired_at</code> (15 menit tanpa pembayaran).</td><td>Status menjadi <code>Expired</code> &amp; kuota dilepas.</td><td><strong style="color: #16a34a;">&#10004; Lulus</strong></td></tr>
+                <tr><td>7</td><td>Penerbitan E-Ticket &amp; PDF</td><td>Buka halaman <code>/customer/tickets</code> dan unduh <code>/customer/tickets/{code}/pdf</code>.</td><td>QR Code SVG tampil &amp; PDF berhasil diunduh.</td><td><strong style="color: #16a34a;">&#10004; Lulus</strong></td></tr>
+                <tr><td>8</td><td>Petugas Scan Tiket Valid</td><td>Ticket Officer memindai <code>qr_token</code> tiket berstatus <code>Valid</code> di <code>/officer/scanner</code>.</td><td>Check-in berhasil, status berubah <code>Used</code>.</td><td><strong style="color: #16a34a;">&#10004; Lulus</strong></td></tr>
+                <tr><td>9</td><td>Petugas Scan Tiket Duplikat</td><td>Pindai ulang tiket yang sudah berstatus <code>Used</code> pada scanner petugas.</td><td>Sistem menolak tegas (<code>ALREADY_USED</code>).</td><td><strong style="color: #16a34a;">&#10004; Lulus</strong></td></tr>
+                <tr><td>10</td><td>Admin Mencetak Laporan</td><td>Akses <code>/admin/reports</code> lalu klik tombol <em>Export PDF</em> dan <em>Export Excel</em>.</td><td>Dokumen PDF &amp; CSV berhasil diunduh.</td><td><strong style="color: #16a34a;">&#10004; Lulus</strong></td></tr>
+            </tbody>
+        </table>
+
+        <!-- 7. SCREENSHOTS -->
+        <h3>7. Dokumentasi Visual Antarmuka Sistem (12 Screenshots)</h3>
+        <p>Berikut adalah dokumentasi visual antarmuka aplikasi TIKETIN pada seluruh portal pengguna:</p>
+
+        <h4>1. Homepage Portal Pelanggan TIKETIN</h4>
+        <div class="img-card">
+            <img src="screenshots/01_homepage_tiketin.png" alt="Homepage TIKETIN" width="850">
+            <div class="img-caption">Gambar 1: Halaman utama TIKETIN dengan Hero Section (#123B72 &amp; #F59E0B), pencarian cepat, 5 kategori acara, dan daftar acara terpopuler.</div>
+        </div>
+
+        <h4>2. Katalog Jelajahi Acara, Pencarian, &amp; Filter Kategori</h4>
+        <div class="img-card">
+            <img src="screenshots/02_katalog_filter_acara.png" alt="Katalog Acara TIKETIN" width="850">
+            <div class="img-caption">Gambar 2: Halaman katalog acara dilengkapi filter kategori, pengurutan jadwal/harga/populer, serta indikator sisa kuota tiket real-time.</div>
+        </div>
+
+        <h4>3. Halaman Detail Acara &amp; Kalkulator Pemilihan Tiket</h4>
+        <div class="img-card">
+            <img src="screenshots/03_detail_acara_pilih_tiket.png" alt="Detail Acara dan Pilih Tiket" width="850">
+            <div class="img-caption">Gambar 3: Informasi jadwal, lokasi venue, pilihan kategori tiket (Early Bird, Regular, VIP), serta kalkulasi otomatis Subtotal + Admin Fee Rp5.000.</div>
+        </div>
+
+        <h4>4. Halaman Login Multi-Role (RBAC 4 Aktor)</h4>
+        <div class="img-card">
+            <img src="screenshots/04_login_multi_role_rbac.png" alt="Halaman Login TIKETIN" width="850">
+            <div class="img-caption">Gambar 4: Gerbang autentikasi dengan proteksi CSRF, tautan lupa password, dan tombol pengisian cepat 4 role pengujian.</div>
+        </div>
+
+        <h4>5. Ringkasan Tagihan Booking &amp; Checkout Pembayaran</h4>
+        <div class="img-card">
+            <img src="screenshots/05_customer_booking_checkout.png" alt="Ringkasan Booking dan Pembayaran" width="850">
+            <div class="img-caption">Gambar 5: Halaman detail booking berstatus Pending menampilkan rincian snapshot harga, batas waktu 15 menit, dan kanal pembayaran.</div>
+        </div>
+
+        <h4>6. Halaman E-Ticket Saya (My Tickets) &amp; QR Code Unik</h4>
+        <div class="img-card">
+            <img src="screenshots/06_customer_etickets_qrcode.png" alt="My Tickets dan QR Code" width="850">
+            <div class="img-caption">Gambar 6: Daftar E-Ticket pelanggan lengkap dengan status validasi, matriks QR Code SVG unik, dan tombol unduh PDF.</div>
+        </div>
+
+        <h4>7. Tampilan Boarding Pass E-Ticket Resmi Siap Cetak / PDF</h4>
+        <div class="img-card">
+            <img src="screenshots/07_eticket_boarding_pass.png" alt="Boarding Pass E-Ticket" width="850">
+            <div class="img-caption">Gambar 7: Boarding pass digital memuat kode tiket, kode booking, nama peserta, lokasi acara, QR Token kriptografis, dan unduhan PDF.</div>
+        </div>
+
+        <h4>8. Dashboard Statistik Super Admin &amp; Grafik Penjualan Chart.js</h4>
+        <div class="img-card">
+            <img src="screenshots/08_admin_dashboard_chart.png" alt="Dashboard Super Admin TIKETIN" width="850">
+            <div class="img-caption">Gambar 8: Panel analitik Super Admin menampilkan KPI total acara, tiket terjual, pendapatan lunas, grafik Chart.js, dan aktivitas check-in.</div>
+        </div>
+
+        <h4>9. Manajemen Data Acara (CRUD Event &amp; Poster)</h4>
+        <div class="img-card">
+            <img src="screenshots/09_admin_kelola_acara.png" alt="Manajemen Acara Admin" width="850">
+            <div class="img-caption">Gambar 9: Tabel pengelolaan seluruh acara dilengkapi thumbnail poster, nama penyelenggara, rekap tiket terjual, dan tombol aksi CRUD.</div>
+        </div>
+
+        <h4>10. Manajemen Kategori Tiket &amp; Kuota Stok Atomik</h4>
+        <div class="img-card">
+            <img src="screenshots/10_admin_kategori_kuota_tiket.png" alt="Kategori dan Kuota Tiket" width="850">
+            <div class="img-caption">Gambar 10: Pemantauan Quota, Reserved Qty, Sold Qty, dan Available Qty secara presisi beserta formulir penambahan kategori tiket.</div>
+        </div>
+
+        <h4>11. Portal Ticket Officer — Pemindai QR Code &amp; Pencegahan Tiket Ganda</h4>
+        <div class="img-card">
+            <img src="screenshots/11_officer_qr_scanner_checkin.png" alt="QR Scanner Ticket Officer" width="850">
+            <div class="img-caption">Gambar 11: Antarmuka Gate Officer memvalidasi token QR secara real-time, menolak tiket yang sudah terpakai (ALREADY_USED), dan mencatat log check-in.</div>
+        </div>
+
+        <h4>12. Modul Laporan Eksekutif Terintegrasi Export PDF &amp; Excel</h4>
+        <div class="img-card">
+            <img src="screenshots/12_admin_laporan_pdf_excel.png" alt="Laporan Penjualan PDF dan Excel" width="850">
+            <div class="img-caption">Gambar 12: Halaman pelaporan FR-061 s.d. FR-067 dengan filter jenis laporan serta tombol unduh dokumen PDF dan spreadsheet Excel (CSV).</div>
+        </div>
+
+        <!-- 8. PETUNJUK MENJALANKAN -->
+        <h3>8. Petunjuk Menjalankan Proyek Secara Lokal</h3>
+        <ol>
+            <li>Pastikan layanan <strong>MySQL / MariaDB</strong> telah aktif di XAMPP (port <code>3307</code> atau sesuaikan pada berkas <code>.env</code>).</li>
+            <li>Import skema 13 tabel dan data awal dari berkas <code>Tugas 11/db_tiketin.sql</code>:
+                <pre><code>mysql -h 127.0.0.1 -u root -P 3307 &lt; "Tugas 11/db_tiketin.sql"</code></pre>
+            </li>
+            <li>Masuk ke direktori aplikasi <code>Tugas 11/tiketin</code> dan jalankan server pengembangan CodeIgniter 4:
+                <pre><code>cd "Tugas 11/tiketin"
+php spark serve --port 8086</code></pre>
+            </li>
+            <li>Buka browser dan akses alamat portal sesuai peran pengguna:
+                <ul>
+                    <li><strong>Portal Publik &amp; Katalog Acara:</strong> <code>http://localhost:8086/</code></li>
+                    <li><strong>Halaman Login Multi-Role:</strong> <code>http://localhost:8086/login</code></li>
+                    <li><strong>Dashboard Super Admin:</strong> <code>http://localhost:8086/admin/dashboard</code></li>
+                    <li><strong>Dashboard Event Organizer:</strong> <code>http://localhost:8086/organizer/dashboard</code></li>
+                    <li><strong>Scanner QR Ticket Officer:</strong> <code>http://localhost:8086/officer/scanner</code></li>
+                </ul>
+            </li>
+            <li>Kredensial akun pengujian resmi (seluruh akun menggunakan password: <code>password123</code>):
+                <ul>
+                    <li><strong>Super Admin:</strong> <code>admin@tiketin.id</code></li>
+                    <li><strong>Event Organizer:</strong> <code>organizer@tiketin.id</code> / <code>eduhub@tiketin.id</code></li>
+                    <li><strong>Ticket Officer:</strong> <code>officer@tiketin.id</code></li>
+                    <li><strong>Customer:</strong> <code>malekaghaniya0809@gmail.com</code></li>
+                </ul>
+            </li>
+        </ol>
+
+        <div style="text-align: center; margin-top: 40px; padding-top: 20px; border-top: 1px solid #e2e8f0;">
+            <a href="../Tugas.html" style="color: #0284c7; text-decoration: none; font-weight: bold;">&larr; Kembali ke Daftar Tugas PBKK</a>
+        </div>
+    </div>
+
+</body>
+
+</html>
