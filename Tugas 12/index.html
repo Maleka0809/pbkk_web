@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Penjelasan Tugas 12 - Latihan Framework Laravel 12 (SIAKAD Data Mahasiswa)</title>
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        .isi {
+            max-width: 1080px;
+            margin: 20px auto;
+            background-color: #ffffff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            border-radius: 8px;
+            padding: 32px 40px;
+            line-height: 1.68;
+            color: #2d3748;
+        }
+
+        .isi h2 {
+            color: #1a202c;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 32px;
+        }
+
+        .isi h3 {
+            color: #dc2626;
+            margin-top: 28px;
+        }
+
+        .isi h4 {
+            color: #2d3748;
+            margin-top: 22px;
+            margin-bottom: 8px;
+        }
+
+        .badge-tech {
+            display: inline-block;
+            background-color: #fef2f2;
+            color: #b91c1c;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 12px;
+            margin-right: 6px;
+            margin-bottom: 8px;
+            border: 1px solid #fecaca;
+        }
+
+        .github-btn {
+            display: inline-block;
+            background-color: #24292e;
+            color: #ffffff !important;
+            padding: 10px 18px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            margin: 8px 10px 8px 0;
+            transition: background-color 0.2s, transform 0.15s;
+        }
+
+        .github-btn:hover {
+            background-color: #dc2626;
+            transform: translateY(-1px);
+        }
+
+        .img-card {
+            margin: 20px 0 28px 0;
+            text-align: center;
+            background-color: #f8fafc;
+            padding: 14px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .img-card img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 6px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+            border: 1px solid #cbd5e1;
+        }
+
+        .img-caption {
+            font-size: 13.5px;
+            color: #4a5568;
+            margin-top: 10px;
+            font-weight: 500;
+        }
+
+        pre {
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+            padding: 16px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Consolas', 'Courier New', Courier, monospace;
+            font-size: 13.5px;
+            line-height: 1.48;
+        }
+
+        code {
+            font-family: 'Consolas', 'Courier New', Courier, monospace;
+        }
+
+        p code, li code {
+            background-color: #edf2f7;
+            color: #c53030;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 13px;
+        }
+
+        .feature-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #16a34a;
+            padding: 14px 18px;
+            margin: 16px 0;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .compare-box {
+            background-color: #eff6ff;
+            border-left: 4px solid #3b82f6;
+            padding: 16px 20px;
+            margin: 18px 0;
+            border-radius: 0 6px 6px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 18px 0;
+        }
+
+        table, th, td {
+            border: 1px solid #e2e8f0;
+        }
+
+        th {
+            background-color: #edf2f7;
+            padding: 10px 12px;
+            text-align: left;
+            font-size: 14px;
+            color: #2d3748;
+        }
+
+        td {
+            padding: 10px 12px;
+            font-size: 13.5px;
+        }
+
+        .flow-step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 14px;
+        }
+
+        .step-number {
+            background-color: #dc2626;
+            color: #fff;
+            font-weight: bold;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            flex-shrink: 0;
+            font-size: 14px;
+        }
+
+        .step-content {
+            flex-grow: 1;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link" href="../Tugas.html">Tugas</a>
+        <a class="nav-link" href="../contact.html">Contact</a>
+    </div>
+
+    <div class="judul">
+        <h1>Penjelasan Tugas 12</h1>
+    </div>
+
+    <div class="isi">
+        <h2>Soal :</h2>
+        <p>Mengembangkan aplikasi web berbasis <strong>Framework Laravel 12</strong> pada studi kasus <strong>Sistem Informasi Akademik &amp; Data Mahasiswa (SIAKAD)</strong> untuk mempraktikkan konsep arsitektur <strong>Model-View-Controller (MVC)</strong> modern pada ekosistem PHP. Implementasi mencakup pembuatan skema relasional menggunakan <strong>Database Migration</strong>, pengisian data awal menggunakan <strong>Database Seeder</strong>, pemodelan relasi objek dengan <strong>Eloquent ORM</strong> (<em>One-to-Many</em> &amp; <em>Many-to-Many Pivot KRS</em>), perutean ringkas menggunakan <strong>Resource Controller</strong> &amp; <strong>Route Model Binding</strong>, fitur pencarian multi-kriteria dengan <strong>Eloquent Local Scope</strong> &amp; <strong>Pagination</strong>, validasi server-side, <strong>Soft Deletes</strong>, serta antarmuka <strong>Blade Template Engine</strong> (<code>.blade.php</code>).</p>
+
+        <h2>Jawaban :</h2>
+        <div>
+            <a class="github-btn" href="https://github.com/Maleka0809/pbkk_web/tree/main/Tugas%2012/siakad-laravel" target="_blank">&#128196; Lihat Kode Sumber di GitHub (Laravel 12 SIAKAD - Tugas 12)</a>
+            <a class="github-btn" href="https://github.com/Maleka0809/pbkk_web/tree/main/Tugas%2012" target="_blank">&#128193; Buka Folder Tugas 12 di GitHub</a>
+        </div>
+
+        <p>Pada Tugas / Latihan 12 ini, telah dibangun aplikasi <strong>SIAKAD Akademik Mahasiswa</strong> menggunakan <strong>Laravel Framework v12.75.0</strong>, PHP 8.2, dan basis data MySQL/MariaDB (<code>db_siakad_laravel</code>). Seluruh fitur CRUD Mahasiswa, pengambilan Kartu Rencana Studi (KRS), pengelolaan Program Studi, serta Mata Kuliah telah diverifikasi berjalan 100% optimal:</p>
+
+        <div>
+            <span class="badge-tech">Laravel 12.75.0</span>
+            <span class="badge-tech">PHP 8.2.12</span>
+            <span class="badge-tech">MySQL / MariaDB</span>
+            <span class="badge-tech">Eloquent ORM (BelongsTo &amp; BelongsToMany)</span>
+            <span class="badge-tech">Database Migration &amp; Seeder</span>
+            <span class="badge-tech">Resource Controller &amp; Route Model Binding</span>
+            <span class="badge-tech">Blade Template Engine (@csrf, @method, @error)</span>
+            <span class="badge-tech">Bootstrap 5 Pagination &amp; Chart.js</span>
+            <span class="badge-tech">Eloquent Soft Deletes</span>
+        </div>
+
+        <div class="compare-box">
+            <strong>Perbandingan Arsitektur CodeIgniter 4 (Tugas 8–11) vs Laravel 12 (Tugas 12):</strong><br>
+            Jika pada CodeIgniter 4 akses basis data umumnya menggunakan <em>Query Builder / BaseModel</em> dan template PHP murni (<code>&lt;?= esc(...) ?&gt;</code>), maka pada <strong>Laravel 12</strong> interaksi basis data ditransformasikan menjadi objek penuh melalui <strong>Eloquent ORM</strong> (seperti <code>$mahasiswa-&gt;programStudi-&gt;nama_prodi</code> dan <code>ProgramStudi::withCount('mahasiswas')</code>), definisi versi skema dikendalikan penuh oleh <code>php artisan migrate:fresh --seed</code>, rute CRUD diringkas dengan satu baris <code>Route::resource()</code>, serta tampilan dirender aman dari XSS menggunakan sintaks ekspresif <strong>Blade</strong> (<code>{{ ... }}</code>, <code>@forelse</code>, <code>@csrf</code>).
+        </div>
+
+        <!-- 1. ROADMAP 7 TAHAPAN -->
+        <h3>1. Tahapan Implementasi Latihan Laravel 12</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 80px;">Tahap</th>
+                    <th style="width: 38%;">Aktivitas &amp; Perintah Artisan</th>
+                    <th>Komponen &amp; Output yang Dihasilkan</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><strong>Tahap 1</strong></td><td>Instalasi proyek Laravel 12 via Composer &amp; konfigurasi <code>.env</code> ke MySQL <code>db_siakad_laravel</code>.</td><td>Fondasi proyek <code>Tugas 12/siakad-laravel/</code> &amp; <code>APP_KEY</code>.</td></tr>
+                <tr><td><strong>Tahap 2</strong></td><td>Merancang skema 4 tabel relasional pada file <code>Migration</code> menggunakan <code>Schema::create()</code>.</td><td>Tabel <code>program_studis</code>, <code>mahasiswas</code>, <code>mata_kuliahs</code>, &amp; <code>krs_mahasiswas</code>.</td></tr>
+                <tr><td><strong>Tahap 3</strong></td><td>Membuat 4 kelas <strong>Eloquent Model</strong> lengkap dengan relasi, <code>$fillable</code>, <code>SoftDeletes</code>, &amp; <em>Accessor</em>.</td><td><code>ProgramStudi</code>, <code>Mahasiswa</code>, <code>MataKuliah</code>, &amp; <code>KrsMahasiswa</code>.</td></tr>
+                <tr><td><strong>Tahap 4</strong></td><td>Menyusun <code>DatabaseSeeder.php</code> dan menjalankan <code>php artisan migrate:fresh --seed</code>.</td><td>5 Prodi FTEIC ITS, 10 Mahasiswa awal, 8 Mata Kuliah, &amp; data KRS.</td></tr>
+                <tr><td><strong>Tahap 5</strong></td><td>Membangun <code>MahasiswaController</code>, <code>ProgramStudiController</code>, <code>MataKuliahController</code>, &amp; <code>DashboardController</code>.</td><td>Operasi CRUD lengkap, validasi Request, unggah foto, &amp; manajemen KRS.</td></tr>
+                <tr><td><strong>Tahap 6</strong></td><td>Mendaftarkan rute RESTful <code>Route::resource()</code> pada <code>routes/web.php</code> &amp; Bootstrap 5 Paginator.</td><td>Endpoint standar REST (GET, POST, PUT, DELETE) dengan Route Model Binding.</td></tr>
+                <tr><td><strong>Tahap 7</strong></td><td>Membangun tampilan <strong>Blade</strong> responsif dengan pewarisan layout (<code>@extends</code>, <code>@section</code>) &amp; grafik <code>Chart.js</code>.</td><td>8 halaman antarmuka modern siap uji pada <code>resources/views/</code>.</td></tr>
+            </tbody>
+        </table>
+
+        <!-- 2. STRUKTUR FOLDER -->
+        <h3>2. Arsitektur Pola MVC Laravel 12 &amp; Struktur Direktori</h3>
+        <pre><code>Tugas 12/siakad-laravel/
+├── app/
+│   ├── Http/
+│   │   └── Controllers/
+│   │       ├── DashboardController.php     # Statistik IPK, agregasi Eloquent, &amp; data Chart.js
+│   │       ├── MahasiswaController.php     # Resource CRUD Mahasiswa, upload foto, &amp; kelola KRS
+│   │       ├── ProgramStudiController.php  # CRUD Program Studi &amp; proteksi integritas Foreign Key
+│   │       └── MataKuliahController.php    # CRUD Mata Kuliah, filter Prodi, &amp; kuota peserta
+│   ├── Models/
+│   │   ├── ProgramStudi.php                # hasMany(Mahasiswa) &amp; hasMany(MataKuliah)
+│   │   ├── Mahasiswa.php                   # belongsTo(ProgramStudi), belongsToMany(MataKuliah), scopeFilter()
+│   │   ├── MataKuliah.php                  # belongsTo(ProgramStudi) &amp; belongsToMany(Mahasiswa)
+│   │   └── KrsMahasiswa.php                # Model tabel pivot pengambilan KRS &amp; indeks nilai
+│   └── Providers/
+│       └── AppServiceProvider.php          # Registrasi Paginator::useBootstrapFive()
+├── database/
+│   ├── migrations/
+│   │   └── 2026_12_06_000001_create_academic_tables.php
+│   └── seeders/
+│       └── DatabaseSeeder.php              # Data awal Prodi ITS, Mahasiswa, MK, &amp; KRS
+├── resources/
+│   └── views/
+│       ├── layouts/app.blade.php           # Master layout Blade, sidebar, &amp; flash alert
+│       ├── dashboard.blade.php             # Dashboard analitik &amp; grafik sebaran mahasiswa
+│       ├── mahasiswa/ (index, create, edit, show.blade.php)
+│       ├── prodi/index.blade.php
+│       └── matakuliah/index.blade.php
+├── routes/
+│   └── web.php                             # Definisi Route::resource() &amp; endpoint KRS
+└── .env                                    # Konfigurasi MySQL port 3307 (db_siakad_laravel)</code></pre>
+
+        <!-- 3. SKEMA DATABASE & MIGRATION -->
+        <h3>3. Desain Relasi Basis Data &amp; Skema Laravel Migration</h3>
+        <div class="feature-box">
+            <strong>Relasi Eloquent ORM:</strong><br>
+            <code>program_studis (1) &mdash;&mdash;&lt; (N) mahasiswas</code> &bull; <code>program_studis (1) &mdash;&mdash;&lt; (N) mata_kuliahs</code><br>
+            <code>mahasiswas (M) &gt;&mdash;&mdash;&lt; (N) mata_kuliahs</code> (melalui tabel pivot <code>krs_mahasiswas</code> yang menyimpan nilai huruf &amp; indeks nilai).
+        </div>
+
+        <pre><code>// Cuplikan database/migrations/2026_12_06_000001_create_academic_tables.php
+Schema::create('mahasiswas', function (Blueprint $table) {
+    $table->id();
+    $table->foreignId('program_studi_id')->constrained('program_studis')
+          ->cascadeOnUpdate()->restrictOnDelete();
+    $table->string('nrp', 20)->unique();
+    $table->string('nama_lengkap', 120);
+    $table->string('email', 120)->unique();
+    $table->enum('jenis_kelamin', ['L', 'P'])->default('L');
+    $table->unsignedSmallInteger('angkatan')->default(2024);
+    $table->unsignedTinyInteger('semester')->default(5);
+    $table->decimal('ipk', 3, 2)->default(0.00);
+    $table->enum('status_akademik', ['Aktif', 'Cuti', 'Lulus', 'Nonaktif'])->default('Aktif');
+    $table->string('telepon', 25)->nullable();
+    $table->text('alamat')->nullable();
+    $table->string('foto_profil', 255)->nullable();
+    $table->timestamps();
+    $table->softDeletes();
+});</code></pre>
+
+        <!-- 4. LOGIKA KODE KUNCI -->
+        <h3>4. Implementasi Kode Kunci (Eloquent ORM, Resource Controller, &amp; Routing)</h3>
+
+        <h4>A. Eloquent Relationships, Accessor Predikat IPK, &amp; Local Scope Filter (<code>Mahasiswa.php</code>)</h4>
+        <pre><code>public function programStudi(): BelongsTo
+{
+    return $this->belongsTo(ProgramStudi::class, 'program_studi_id');
+}
+
+public function scopeFilter(Builder $query, array $filters): Builder
+{
+    $query->when($filters['q'] ?? null, function (Builder $q, string $keyword) {
+        $q->where(function (Builder $sub) use ($keyword) {
+            $sub->where('nrp', 'like', "%{$keyword}%")
+                ->orWhere('nama_lengkap', 'like', "%{$keyword}%")
+                ->orWhere('email', 'like', "%{$keyword}%");
+        });
+    });
+
+    $query->when($filters['prodi'] ?? null, fn($q, $prodiId) => $q->where('program_studi_id', $prodiId));
+    $query->when($filters['status'] ?? null, fn($q, $status) => $q->where('status_akademik', $status));
+
+    return ($filters['sort'] ?? '') === 'ipk_desc'
+        ? $query->orderByDesc('ipk')
+        : $query->orderBy('nrp');
+}</code></pre>
+
+        <h4>B. Route Model Binding &amp; Validasi Server-Side (<code>MahasiswaController.php</code>)</h4>
+        <pre><code>public function index(Request $request)
+{
+    $filters    = $request->only(['q', 'prodi', 'status', 'angkatan', 'sort']);
+    $mahasiswas = Mahasiswa::with('programStudi')
+        ->withCount('krsItems')
+        ->filter($filters)
+        ->paginate(6)
+        ->withQueryString();
+
+    return view('mahasiswa.index', compact('mahasiswas', 'prodis', 'angkatans', 'filters'));
+}
+
+public function show(Mahasiswa $mahasiswa) // Otomatis me-resolve objek Mahasiswa berdasarkan ID URL
+{
+    $mahasiswa->load(['programStudi', 'krsItems.mataKuliah']);
+    $totalSks = $mahasiswa->krsItems->sum(fn($item) => $item->mataKuliah->sks ?? 0);
+    return view('mahasiswa.show', compact('mahasiswa', 'totalSks', 'availableMks'));
+}</code></pre>
+
+        <h4>C. Definisi Resourceful Routing Ringkas (<code>routes/web.php</code>)</h4>
+        <pre><code>Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+Route::resource('mahasiswa', MahasiswaController::class);
+Route::post('mahasiswa/{mahasiswa}/krs', [MahasiswaController::class, 'storeKrs'])->name('mahasiswa.krs.store');
+Route::delete('mahasiswa/{mahasiswa}/krs/{krs}', [MahasiswaController::class, 'destroyKrs'])->name('mahasiswa.krs.destroy');
+Route::resource('prodi', ProgramStudiController::class)->only(['index', 'store', 'update', 'destroy']);
+Route::resource('matakuliah', MataKuliahController::class)->only(['index', 'store', 'destroy']);</code></pre>
+
+        <!-- 5. WORKFLOW -->
+        <h3>5. Alur Kerja Request Lifecycle MVC di Laravel 12</h3>
+        <div class="flow-step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+                <strong>HTTP Request &amp; CSRF Verification:</strong><br>
+                Permintaan pengguna masuk melalui <code>public/index.php</code>, melewati middleware web Laravel (termasuk validasi token keamanan <code>@csrf</code> dan method spoofing <code>@method('PUT'/'DELETE')</code>), lalu diarahkan oleh <code>routes/web.php</code>.
+            </div>
+        </div>
+        <div class="flow-step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+                <strong>Controller &amp; Route Model Binding:</strong><br>
+                Resource Controller menerima instance <code>Request</code> tervalidasi beserta objek model <code>Mahasiswa</code> yang diinjeksi otomatis oleh Service Container Laravel.
+            </div>
+        </div>
+        <div class="flow-step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+                <strong>Interaksi Basis Data Eloquent ORM:</strong><br>
+                Model Eloquent mengeksekusi <em>eager loading</em> (<code>with('programStudi')</code> untuk mencegah masalah query <em>N+1</em>), memanipulasi record, atau menjalankan <code>SoftDeletes</code>.
+            </div>
+        </div>
+        <div class="flow-step">
+            <div class="step-number">4</div>
+            <div class="step-content">
+                <strong>Kompilasi Blade View &amp; Flash Session:</strong><br>
+                Data dikirim ke template <code>.blade.php</code>, dikompilasi serta di-escape otomatis oleh Blade Engine, lalu dikembalikan ke browser pengguna.
+            </div>
+        </div>
+
+        <!-- 6. MATRIKS PENGUJIAN -->
+        <h3>6. Matriks Hasil Pengujian Fungsional Sistem</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 45px;">No</th>
+                    <th style="width: 28%;">Skenario Pengujian</th>
+                    <th style="width: 40%;">Langkah &amp; Input Uji</th>
+                    <th style="width: 15%;">Hasil Aktual</th>
+                    <th style="width: 12%;">Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>1</td><td>Migration &amp; Database Seeding</td><td>Jalankan <code>php artisan migrate:fresh --seed</code>.</td><td>4 tabel akademik &amp; data awal terbentuk.</td><td><strong style="color: #16a34a;">&#10004; Lulus</strong></td></tr>
+                <tr><td>2</td><td>Dashboard Analitik &amp; Chart.js</td><td>Akses rute utama <code>/</code>.</td><td>KPI rata-rata IPK &amp; grafik prodi tampil.</td><td><strong style="color: #16a34a;">&#10004; Lulus</strong></td></tr>
+                <tr><td>3</td><td>Read &amp; Pagination Mahasiswa</td><td>Akses <code>/mahasiswa</code> dan navigasi halaman.</td><td>6 baris per halaman dengan Bootstrap 5.</td><td><strong style="color: #16a34a;">&#10004; Lulus</strong></td></tr>
+                <tr><td>4</td><td>Pencarian &amp; Filter Eloquent Scope</td><td>Cari kata kunci <code>Maleka</code>, filter Prodi IF, urut IPK.</td><td>Data tersaring presisi dengan query string.</td><td><strong style="color: #16a34a;">&#10004; Lulus</strong></td></tr>
+                <tr><td>5</td><td>Create Mahasiswa Baru</td><td>Submit form <code>POST /mahasiswa</code> dengan NRP &amp; email unik.</td><td>Data tersimpan &amp; flash alert sukses muncul.</td><td><strong style="color: #16a34a;">&#10004; Lulus</strong></td></tr>
+                <tr><td>6</td><td>Profil Akademik &amp; Pengambilan KRS</td><td>Buka <code>/mahasiswa/1</code> &amp; tambahkan mata kuliah KRS.</td><td>Relasi pivot KRS &amp; total SKS terhitung otomatis.</td><td><strong style="color: #16a34a;">&#10004; Lulus</strong></td></tr>
+                <tr><td>7</td><td>Update Biodata (Method PUT)</td><td>Ubah semester/IPK pada <code>/mahasiswa/1/edit</code>.</td><td>Record diperbarui via Route Model Binding.</td><td><strong style="color: #16a34a;">&#10004; Lulus</strong></td></tr>
+                <tr><td>8</td><td>Soft Delete Mahasiswa</td><td>Klik tombol hapus (<code>@method('DELETE')</code>).</td><td>Kolom <code>deleted_at</code> terisi tanpa merusak histori.</td><td><strong style="color: #16a34a;">&#10004; Lulus</strong></td></tr>
+                <tr><td>9</td><td>Proteksi Foreign Key Prodi</td><td>Coba hapus Program Studi yang masih memiliki mahasiswa.</td><td>Ditolak sistem dengan pesan peringatan aman.</td><td><strong style="color: #16a34a;">&#10004; Lulus</strong></td></tr>
+                <tr><td>10</td><td>Manajemen Kurikulum Mata Kuliah</td><td>Akses <code>/matakuliah</code> &amp; tambah mata kuliah baru.</td><td>Mata kuliah tersimpan &amp; muncul di pilihan KRS.</td><td><strong style="color: #16a34a;">&#10004; Lulus</strong></td></tr>
+            </tbody>
+        </table>
+
+        <!-- 7. DOKUMENTASI SCREENSHOT -->
+        <h3>7. Dokumentasi Visual Eksekusi Aplikasi (10 Screenshots)</h3>
+
+        <h4>1. Dashboard Analitik Akademik Laravel 12</h4>
+        <div class="img-card">
+            <img src="screenshots/01_dashboard_akademik_laravel.png" alt="Dashboard Akademik Laravel 12" width="850">
+            <div class="img-caption">Gambar 1: Dashboard utama menampilkan KPI Total Mahasiswa, Rata-Rata IPK, Kandidat Cumlaude, dan Grafik Sebaran Prodi (Chart.js).</div>
+        </div>
+
+        <h4>2. Tabel Manajemen Data Mahasiswa &amp; Pagination</h4>
+        <div class="img-card">
+            <img src="screenshots/02_daftar_mahasiswa_crud.png" alt="Daftar Mahasiswa CRUD" width="850">
+            <div class="img-caption">Gambar 2: Daftar data mahasiswa dilengkapi inisial avatar, kode prodi, IPK, jumlah mata kuliah KRS, tombol aksi CRUD, dan pagination Bootstrap 5.</div>
+        </div>
+
+        <h4>3. Pencarian Kata Kunci &amp; Multi-Filter Eloquent Scope</h4>
+        <div class="img-card">
+            <img src="screenshots/03_pencarian_filter_mahasiswa.png" alt="Filter dan Pencarian Mahasiswa" width="850">
+            <div class="img-caption">Gambar 3: Penyaringan instan berdasarkan NRP/nama/email, Program Studi, status akademik, dan pengurutan IPK tertinggi.</div>
+        </div>
+
+        <h4>4. Formulir Registrasi Data Mahasiswa Baru (Create)</h4>
+        <div class="img-card">
+            <img src="screenshots/04_form_tambah_mahasiswa.png" alt="Form Tambah Mahasiswa" width="850">
+            <div class="img-caption">Gambar 4: Halaman penambahan mahasiswa baru dengan proteksi @csrf, pilihan Program Studi dinamis, dan validasi server-side.</div>
+        </div>
+
+        <h4>5. Bukti Penyimpanan Data &amp; Flash Session Alert Sukses</h4>
+        <div class="img-card">
+            <img src="screenshots/05_notifikasi_sukses_create.png" alt="Notifikasi Sukses Tambah Mahasiswa" width="850">
+            <div class="img-caption">Gambar 5: Notifikasi flash session hijau setelah berhasil menambahkan mahasiswa baru ke basis data MySQL.</div>
+        </div>
+
+        <h4>6. Profil Akademik Lengkap &amp; Kartu Rencana Studi (KRS)</h4>
+        <div class="img-card">
+            <img src="screenshots/06_profil_krs_mahasiswa.png" alt="Profil dan KRS Mahasiswa" width="850">
+            <div class="img-caption">Gambar 6: Halaman detail mahasiswa menampilkan predikat Cumlaude, total beban SKS, daftar nilai mata kuliah, serta form tambah KRS.</div>
+        </div>
+
+        <h4>7. Formulir Pembaruan Biodata Mahasiswa (Update / PUT)</h4>
+        <div class="img-card">
+            <img src="screenshots/07_form_edit_mahasiswa.png" alt="Form Edit Mahasiswa" width="850">
+            <div class="img-caption">Gambar 7: Halaman edit data mahasiswa menggunakan Route Model Binding dan directive @method('PUT').</div>
+        </div>
+
+        <h4>8. Manajemen Master Program Studi</h4>
+        <div class="img-card">
+            <img src="screenshots/08_master_program_studi.png" alt="Master Program Studi" width="850">
+            <div class="img-caption">Gambar 8: Daftar Program Studi FTEIC ITS lengkap dengan status akreditasi, nama Kaprodi, dan penghitungan jumlah mahasiswa otomatis (withCount).</div>
+        </div>
+
+        <h4>9. Proteksi Integritas Relasi Foreign Key Program Studi</h4>
+        <div class="img-card">
+            <img src="screenshots/09_proteksi_foreign_key_prodi.png" alt="Proteksi Foreign Key Prodi" width="850">
+            <div class="img-caption">Gambar 9: Pencegahan penghapusan Program Studi apabila masih terdapat mahasiswa aktif yang terdaftar pada prodi tersebut.</div>
+        </div>
+
+        <h4>10. Manajemen Kurikulum Mata Kuliah &amp; Beban SKS</h4>
+        <div class="img-card">
+            <img src="screenshots/10_master_mata_kuliah_sks.png" alt="Master Mata Kuliah dan SKS" width="850">
+            <div class="img-caption">Gambar 10: Pengelolaan daftar mata kuliah, dosen pengampu, ruang kelas, beban SKS, dan jumlah peserta KRS terdaftar.</div>
+        </div>
+
+        <!-- 8. PETUNJUK MENJALANKAN -->
+        <h3>8. Petunjuk Menjalankan Proyek Laravel Secara Lokal</h3>
+        <ol>
+            <li>Pastikan layanan <strong>MySQL / MariaDB</strong> telah berjalan di XAMPP (port <code>3307</code> atau sesuaikan di berkas <code>.env</code>).</li>
+            <li>Buat database kosong bernama <code>db_siakad_laravel</code> pada MySQL, atau import langsung berkas <code>Tugas 12/db_siakad_laravel.sql</code>.</li>
+            <li>Buka terminal pada direktori <code>Tugas 12/siakad-laravel</code>, lalu jalankan migrasi dan seeder Artisan:
+                <pre><code>cd "Tugas 12/siakad-laravel"
+php artisan migrate:fresh --seed
+php artisan serve --port=8087</code></pre>
+            </li>
+            <li>Buka browser dan akses alamat aplikasi:
+                <ul>
+                    <li><strong>Dashboard Akademik:</strong> <code>http://127.0.0.1:8087/</code></li>
+                    <li><strong>CRUD Data Mahasiswa:</strong> <code>http://127.0.0.1:8087/mahasiswa</code></li>
+                    <li><strong>Master Program Studi:</strong> <code>http://127.0.0.1:8087/prodi</code></li>
+                    <li><strong>Master Mata Kuliah &amp; SKS:</strong> <code>http://127.0.0.1:8087/matakuliah</code></li>
+                </ul>
+            </li>
+        </ol>
+
+        <div style="text-align: center; margin-top: 40px; padding-top: 20px; border-top: 1px solid #e2e8f0;">
+            <a href="../Tugas.html" style="color: #dc2626; text-decoration: none; font-weight: bold;">&larr; Kembali ke Daftar Tugas PBKK</a>
+        </div>
+    </div>
+
+</body>
+
+</html>
